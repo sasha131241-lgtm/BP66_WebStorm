@@ -1,6 +1,10 @@
 import StudentCard from "./StudentCard";
 
-function StudentsList({ students }) {
+// Компанент получает массив students.
+// onDelete onToggleStatus
+// Кго задача- отображать список студентов
+
+function StudentsList({ students,onDelete, onToggleStatus }) {
     // 6. Сообщение при пустом списке
     if (!students || students.length === 0) {
         return <p className="empty-message">Список студентов пуст.</p>;
@@ -14,7 +18,11 @@ function StudentsList({ students }) {
 
             <div className="students-list">
                 {students.map((student) => (
-                    <StudentCard key={student.id} student={student} />
+                    <StudentCard
+                        key={student.id}
+                        student={student}
+                        onDelete={onDelete}
+                        onToggleStatus={onToggleStatus}/>
                 ))}
             </div>
         </section>
